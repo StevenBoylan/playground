@@ -197,7 +197,6 @@ export const GATES: Gate[] = [
 
 export const INTRO = {
   heading: "Why this exists",
-  hook: { quote: "Everyone has a plan until they get punched in the mouth.", by: "Mike Tyson" },
   paras: [
     "This isn't a new framework. It's a checklist that sits on top of lean and agile, built from mistakes I've made and mistakes I've watched others make. In every case the team skipped ahead when it should have iterated.",
     "Each gate asks one question and what evidence you need before you spend more. It won't tell you what to build. It stops you pretending you've passed when you haven't.",
@@ -253,7 +252,6 @@ export const CLOSING = {
     "There's a simple test for which. Give the worksheet, blank, to the person on your team most likely to disagree with you. Compare answers. The gap between them is the most accurate map of where you actually are.",
     "The gates tell you what to prove, not how to prove it. What counts as evidence will differ by market and by product, and that is a judgement call. The one thing that does not flex is deciding what passing looks like before you run the test.",
   ],
-  line: "Your idea isn't worth anything until somebody pays for it, repeatedly, without you in the room.",
 };
 
 export type Verdict =

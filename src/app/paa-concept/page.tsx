@@ -43,19 +43,19 @@ export default function PaaConceptPage() {
           />
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Link
-            href="/paa"
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a
+            href="https://stevenboylan.eu/contact/"
             className="focus-ring inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-sm"
             style={buttonStyle}
           >
-            Explore the demo
+            Request a walkthrough
             <span aria-hidden="true">→</span>
-          </Link>
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+          </a>
+          <Link href="/paa" className="focus-ring inline-flex items-center gap-1.5 rounded-lg py-1 text-sm font-medium text-muted underline underline-offset-2 hover:text-ink">
             <LockIcon width={14} height={14} />
-            Access required
-          </span>
+            Invited? Open the private demo
+          </Link>
         </div>
       </div>
     </main>

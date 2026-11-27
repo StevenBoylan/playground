@@ -64,14 +64,14 @@ export default function LifePage() {
             Go behind the scenes
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-            This is one application of LIM. If you want to see what happens underneath, and get an idea of the LIM concept and proposed ecosystem, with the signals, the intents and the technical detail, jump into the live demo.
+            This is one application of LIM. If you want to see what happens underneath, and get an idea of the LIM concept and proposed ecosystem, with the signals, the intents and the technical detail, continue to the strategy and architecture.
           </p>
           <a
             href="/lim"
             className="focus-ring mt-4 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-sm"
             style={{ background: "linear-gradient(135deg, var(--accent), var(--accent-end))" }}
           >
-            Live demo
+            Explore the strategy and architecture
             <span aria-hidden="true">→</span>
           </a>
         </section>

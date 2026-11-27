@@ -8,18 +8,16 @@ describe("project registry", () => {
   });
 
   it("lists the projects in the intended order, with only the architecture demo gated", () => {
-    expect(projects.map((p) => p.slug)).toEqual(["lim", "paa", "4gates"]);
+    expect(projects.map((p) => p.slug)).toEqual(["4gates", "paa", "lim"]);
     expect(projects.filter((p) => p.gated).map((p) => p.slug)).toEqual(["paa"]);
   });
 
-  it("gives every card a headline, a subtitle, both columns and a call to action", () => {
+  it("gives every card a name, a question, one summary and a call to action", () => {
     for (const p of projects) {
-      expect(p.headline.endsWith("?")).toBe(true);
-      expect(p.subtitle).toContain(" · ");
-      expect(p.origin.paragraphs.length).toBeGreaterThan(0);
-      expect(p.idea.paragraphs.length).toBeGreaterThan(0);
-      expect(p.example.paragraphs.length).toBeGreaterThan(0);
-      expect(p.example.cta.length).toBeGreaterThan(0);
+      expect(p.name.length).toBeGreaterThan(0);
+      expect(p.question.endsWith("?")).toBe(true);
+      expect(p.summary.length).toBeGreaterThan(0);
+      expect(p.cta.length).toBeGreaterThan(0);
     }
   });
 });

@@ -45,21 +45,15 @@ export default function FourGatesPage() {
           </div>
 
           {/* Why this exists */}
-          <section aria-labelledby="why" className="card mt-8 grid gap-6 p-5 sm:p-6 lg:grid-cols-[1fr_1.4fr] lg:gap-10">
-            <blockquote className="self-center border-l-4 border-accent py-1 pl-5 text-2xl font-medium italic leading-snug text-[color:var(--accent)]">
-              “{INTRO.hook.quote}”
-              <footer className="mt-2 text-sm not-italic text-muted">— {INTRO.hook.by}</footer>
-            </blockquote>
-            <div>
-              <h2 id="why" className="text-xl font-semibold tracking-tight">
-                {INTRO.heading}
-              </h2>
-              {INTRO.paras.map((p) => (
-                <p key={p.slice(0, 24)} className="mt-3 leading-relaxed">
-                  {p}
-                </p>
-              ))}
-            </div>
+          <section aria-labelledby="why" className="card mt-8 p-5 sm:p-6">
+            <h2 id="why" className="text-xl font-semibold tracking-tight">
+              {INTRO.heading}
+            </h2>
+            {INTRO.paras.map((p) => (
+              <p key={p.slice(0, 24)} className="mt-3 max-w-3xl leading-relaxed">
+                {p}
+              </p>
+            ))}
           </section>
 
           {/* The problem */}

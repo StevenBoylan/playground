@@ -1,19 +1,5 @@
 import Link from "next/link";
-import { LockIcon } from "@/components/shared/icons";
-import { projects, type PlaygroundProject, type ProjectSection } from "@/lib/shared/projects";
-
-function Section({ section, className = "" }: { section: ProjectSection; className?: string }) {
-  return (
-    <div className={className}>
-      <h3 className="text-base font-semibold tracking-tight">{section.heading}</h3>
-      {section.paragraphs.map((p) => (
-        <p key={p.slice(0, 32)} className="mt-2 max-w-[36rem] leading-relaxed text-muted">
-          {p}
-        </p>
-      ))}
-    </div>
-  );
-}
+import { projects, type PlaygroundProject } from "@/lib/shared/projects";
 
 /** The only link on a card: the call to action. The card itself is not clickable. */
 function Cta({ project }: { project: PlaygroundProject }) {
@@ -21,7 +7,7 @@ function Cta({ project }: { project: PlaygroundProject }) {
   const style = { background: "linear-gradient(135deg, var(--accent), var(--accent-end))" };
   const label = (
     <>
-      {project.example.cta}
+      {project.cta}
       <span aria-hidden="true">→</span>
     </>
   );
@@ -51,41 +37,30 @@ export default function PlaygroundHome() {
           <br />
           not just read about.
         </h1>
-        <h2 className="mt-8 text-sm font-semibold uppercase tracking-widest text-accent">Why a playground?</h2>
-        <p className="mt-2 max-w-2xl text-lg leading-relaxed text-muted">
-          Some ideas are easier to explore when you can interact with them. This is where I turn questions from my work in AI, product and strategy into tools and demonstrations: some about how software and markets might change, others about decisions teams face today.
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+          Questions from my work in AI strategy and productisation, turned into things you can try: where to invest, how software might change and how customers might be reached.
         </p>
 
         <ul className="mt-14 space-y-8">
           {projects.map((p) => (
             <li key={p.slug}>
               <article className="card overflow-hidden">
-                {/* Compact header: the question, then the concept and format. Height follows the text. */}
+                {/* Compact header: the concept, then its question. Height follows the text. */}
                 <header
                   className="relative overflow-hidden px-5 py-4 sm:px-6 sm:py-5"
                   style={{ background: "linear-gradient(110deg, #005f69 0%, #007a88 55%, #006f99 100%)" }}
                 >
                   <div className="grid-fade pointer-events-none absolute inset-0 opacity-60" style={{ filter: "invert(1)" }} aria-hidden="true" />
-                  <h2 className="relative text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl">
-                    {p.subtitle.split(" · ")[0]}
-                    <span className="ml-2 text-sm font-medium text-white/80 sm:text-base">· {p.subtitle.split(" · ")[1]}</span>
-                  </h2>
-                  <p className="relative mt-2 text-sm font-medium text-white sm:text-base">{p.headline}</p>
+                  <h2 className="relative text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl">{p.name}</h2>
+                  <p className="relative mt-2 text-sm font-medium text-white sm:text-base">{p.question}</p>
                 </header>
 
-                <div className="grid gap-6 p-5 sm:p-6 md:grid-cols-2 md:gap-10">
-                  <Section section={p.origin} />
-                  <Section section={p.idea} />
-                </div>
-                {/* Full-width row: the only link on the card. */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-5 py-4 sm:px-6">
-                  <Cta project={p} />
-                  {p.gated && (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
-                      <LockIcon width={14} height={14} />
-                      Access required
-                    </span>
-                  )}
+                <div className="flex flex-col items-start gap-4 p-5 sm:p-6 md:flex-row md:items-center md:justify-between md:gap-10">
+                  <p className="max-w-[36rem] leading-relaxed text-muted">{p.summary}</p>
+                  {/* The only link on the card. */}
+                  <div className="shrink-0">
+                    <Cta project={p} />
+                  </div>
                 </div>
               </article>
             </li>

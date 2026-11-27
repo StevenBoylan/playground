@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <span className="sm:hidden">Home</span>
                 <span className="hidden sm:inline">Back to home</span>
               </a>
-              <a href={`${SITE}/contact-me/`} className="focus-ring whitespace-nowrap rounded-lg px-1.5 py-1 sm:px-2 text-muted transition-colors hover:text-ink">
+              <a href={`${SITE}/contact/`} className="focus-ring whitespace-nowrap rounded-lg px-1.5 py-1 sm:px-2 text-muted transition-colors hover:text-ink">
                 Contact<span className="hidden sm:inline"> me</span>
               </a>
             </div>

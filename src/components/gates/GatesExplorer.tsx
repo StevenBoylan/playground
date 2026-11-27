@@ -369,7 +369,6 @@ export function GatesExplorer() {
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
-          <p className="mt-5 rounded-xl bg-accent/10 p-4 text-center text-lg font-semibold text-accent">{CLOSING.line}</p>
           <div className="mt-5 flex flex-wrap gap-3">
             <button
               type="button"
