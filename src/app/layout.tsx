@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import { Geist, Geist_Mono, Montserrat } from "next/font/google";
 import "./globals.css";
 
@@ -62,6 +63,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Open source on GitHub
           </a>
         </footer>
+        {/* Privacy-friendly analytics by Plausible */}
+        <Script src="https://plausible.io/js/pa-zAjSqkZsqMETif46q8HMH.js" strategy="afterInteractive" />
+        <Script id="plausible-init" strategy="afterInteractive">
+          {`window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+plausible.init()`}
+        </Script>
       </body>
     </html>
   );
